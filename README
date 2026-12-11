@@ -1,0 +1,200 @@
+# Design and Implementation of a Subnetted Office Network
+
+A simulated enterprise office network designed and implemented using **Cisco Packet Tracer** as part of the CSE350 Computer Networks course.
+
+The project demonstrates IPv4 subnetting, inter-network communication, router configuration, Private VLAN segmentation, and centralized network services including Web, DNS, Email, and FTP.
+
+## Project Overview
+
+The network connects two office environments (Employee Office and Head Office) with a centralized Server LAN through three Cisco routers and a shared transit network.
+
+The network is designed using the `11.0.0.0/10` address block, divided into four logical subnets to organize communication between different network segments.
+
+## Objectives
+
+- Design an enterprise network using IPv4 subnetting.
+- Divide the network into four separate /10 subnets.
+- Configure Cisco routers and switches.
+- Implement static routing and RIP routing.
+- Configure Private VLAN 20 for workstation isolation.
+- Set up centralized DNS and HTTP services.
+- Configure SMTP/POP3 email communication.
+- Implement FTP file transfer services.
+- Test end-to-end network connectivity.
+
+## Technologies and Tools
+
+- **Simulation Software:** Cisco Packet Tracer
+- **Routers:** Cisco 1841
+- **Switches:** Cisco 2960-24TT
+- **Network Protocols:** IPv4, ICMP, RIP
+- **Routing:** Static Routing and RIP
+- **Network Segmentation:** Private VLAN 20
+- **Application Services:** HTTP, DNS, SMTP, POP3, FTP
+- **Cabling:** Copper Straight-Through
+
+## Network Components
+
+| Component | Model / Type | Quantity |
+|---|---|---:|
+| Routers | Cisco 1841 | 3 |
+| Switches | Cisco 2960-24TT | 4 |
+| Client PCs | PC-PT | 8 |
+| Servers | Server-PT | 4 |
+
+### Network Segments
+
+The `11.0.0.0/10` address block is divided into four subnets.
+
+| Network Segment | Network Address | Gateway |
+|---|---|---|
+| Employee Office LAN | 11.0.0.0/10 | 11.0.0.1 |
+| Router Transit Network | 11.64.0.0/10 | N/A |
+| Server LAN | 11.128.0.0/10 | 11.128.0.1 |
+| Head Office LAN | 11.192.0.0/10 | 11.192.0.1 |
+
+**Subnet Mask:** `255.192.0.0`
+
+**Prefix Length:** `/10`
+
+## Network Architecture
+
+The network consists of three main operational areas:
+
+### 1. Employee Office LAN
+- Four client workstations: EMP1, EMP2, EMP3, and EMP4.
+- Connected through Switch0.
+- Connected to Router0.
+
+### 2. Head Office LAN
+- Four client workstations: PRI1, PRI2, HR, and IT.
+- Connected through Switch1.
+- Connected to Router1.
+- Private VLAN 20 is configured for PRI1 and PRI2.
+
+### 3. Centralized Server LAN
+Four dedicated servers provide network services:
+
+| Server | IP Address | Service |
+|---|---|---|
+| Web Server | 11.128.0.5 | HTTP |
+| Email Server | 11.128.0.6 | SMTP / POP3 |
+| FTP Server | 11.128.0.7 | FTP |
+| DNS Server | 11.128.0.8 | DNS |
+
+All servers use `11.128.0.1` as their default gateway.
+
+## Routing Configuration
+
+Three Cisco 1841 routers interconnect the office networks and Server LAN through the central transit network.
+
+The project uses a hybrid routing approach:
+
+- Static routing for reaching remote network segments.
+- RIP routing statements on Router0 and Router2.
+- Router1 uses static routes.
+
+### Router Transit IP Addresses
+
+| Router | Interface | IP Address |
+|---|---|---|
+| Router0 | FastEthernet0/1 | 11.64.0.1 |
+| Router1 | FastEthernet0/0 | 11.64.0.3 |
+| Router2 | FastEthernet0/0 | 11.64.0.2 |
+
+## Server Services
+
+### HTTP Web Server
+- IP Address: `11.128.0.5`
+- HTTP service enabled.
+- Hosts a custom website.
+- Accessible through `http://11.128.0.5`.
+- DNS hostname: `www.office.com`.
+
+### DNS Server
+- IP Address: `11.128.0.8`
+- DNS service enabled.
+- A record configured:
+
+`www.office.com → 11.128.0.5`
+
+### Email Server
+- IP Address: `11.128.0.6`
+- SMTP and POP3 services enabled.
+- Email domain: `office.com`.
+- Configured staff email accounts.
+
+### FTP Server
+- IP Address: `11.128.0.7`
+- FTP service enabled.
+- Configured user authentication.
+- Supports file upload and other file operations.
+
+## Private VLAN Configuration
+
+Private VLAN 20 is configured on Switch1 for two administrative workstations:
+
+| Workstation | IP Address | Switch Port |
+|---|---|---|
+| PRI1 | 11.192.0.5 | FastEthernet0/2 |
+| PRI2 | 11.192.0.6 | FastEthernet0/3 |
+
+The intended policy is to restrict direct communication between PRI1 and PRI2 while maintaining standard network connectivity for HR and IT.
+
+## Testing and Results
+
+The following tests were performed in Cisco Packet Tracer:
+
+| Test | Expected Result | Status |
+|---|---|---|
+| Inter-office ICMP connectivity | Successful ping | Passed |
+| HTTP Web Access | Website loads successfully | Passed |
+| Email Communication | Email received successfully | Passed |
+| FTP File Upload | File uploaded successfully | Passed |
+
+### Testing Evidence
+
+- Successful ping from EMP1 to HR across routers.
+- HTTP website displayed successfully on the client browser.
+- Email messages received in the EMP1 inbox.
+- FTP authentication and `office.txt` upload completed successfully.
+
+## Project Learning Outcomes
+
+Through this project, we gained practical experience in:
+
+- IPv4 addressing and subnetting.
+- Router and switch configuration.
+- Static and dynamic routing concepts.
+- Private VLAN-based network segmentation.
+- DNS hostname resolution.
+- HTTP web hosting.
+- SMTP/POP3 email configuration.
+- FTP file transfer and authentication.
+- Network troubleshooting and connectivity testing.
+
+## Software Requirements
+
+- Cisco Packet Tracer (compatible version).
+- Desktop or laptop computer.
+
+## Project Team
+
+| Name | Student ID |
+|---|---|
+| Nabila Binti Hossain | 2023-3-60-242 |
+| Abu Sufian | 2023-3-60-149 |
+| Ramisa Jahan | 2023-3-60-287 |
+
+**Course:** CSE350 – Computer Networks  
+**Department:** Computer Science and Engineering
+
+## Conclusion
+
+This project successfully demonstrates the design and simulation of a subnetted enterprise office network using Cisco Packet Tracer. It integrates multiple network segments, routing configurations, Private VLAN segmentation, and centralized application services.
+
+The successful connectivity and application tests demonstrate the practical implementation of fundamental computer networking concepts.
+
+---
+
+**Developed for academic and learning purposes using Cisco Packet Tracer.**
